@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RECODE — Guide de lecture du bilan sanguin féminin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --violet: #7c3aed;
+      --lavender: #ede9fe;
+      --lavender-mid: #c4b5fd;
+      --bg: #fafafa;
+      --bg-soft: #f5f5f7;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: rgba(29, 29, 31, 0.08);
+      --line-strong: rgba(29, 29, 31, 0.14);
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(29, 29, 31, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Open Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(124, 58, 237, 0.08), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, #fafafa 42%, #f5f5f7 100%);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(237, 233, 254, 0.9);
+      color: #5c3abe;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .accent-line {
+      width: 28px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--violet);
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      padding: 40px 0 26px;
+    }
+
+    .hero-shell {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 34px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      max-width: 12ch;
+    }
+
+    .hero-intro {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-intro + .hero-intro {
+      margin-top: 12px;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+    }
+
+    .notice-card,
+    .mini-card,
+    .family-card,
+    .section-card,
+    .method-card,
+    .marker-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .notice-card {
+      padding: 18px;
+      box-shadow: 0 16px 32px rgba(124, 58, 237, 0.08);
+    }
+
+    .notice-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .notice-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 18px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      align-items: end;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .section-copy {
+      max-width: 70ch;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .nuance-grid,
+    .family-grid,
+    .method-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .nuance-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .method-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .family-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: stretch;
+    }
+
+    .mini-card,
+    .method-card {
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-card h3,
+    .method-card h3,
+    .family-card h3,
+    .section-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-card p,
+    .method-card p,
+    .family-card p,
+    .section-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 8px;
+      color: var(--violet);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .method-number {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: var(--lavender);
+      color: #5c3abe;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .family-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px 34px 30px 44px;
+      min-height: 100%;
+      overflow: hidden;
+      border-color: rgba(29, 29, 31, 0.06);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 248, 251, 0.92));
+      box-shadow: var(--shadow);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .family-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--violet), rgba(124, 58, 237, 0.08));
+      opacity: 0.78;
+      z-index: 0;
+    }
+
+    .family-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, rgba(124, 58, 237, 0) 72%);
+      opacity: 0.6;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      z-index: 0;
+    }
+
+    .family-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .family-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 58, 237, 0.18);
+      box-shadow: 0 26px 50px rgba(124, 58, 237, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(244, 241, 252, 0.96));
+    }
+
+    .family-card:hover::after {
+      transform: scale(1.08);
+      opacity: 0.95;
+    }
+
+    .family-meta {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .family-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(237, 233, 254, 0.96);
+      color: #5c3abe;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease;
+    }
+
+    .family-card h3 {
+      margin: 16px 0 14px;
+      max-width: min(640px, calc(100% - 220px));
+      width: auto;
+      font-size: clamp(1.44rem, 2.05vw, 1.96rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      transition: color 0.22s ease, transform 0.22s ease;
+    }
+
+    .family-card p {
+      margin: 0;
+      max-width: min(520px, calc(100% - 220px));
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .family-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .family-link::after {
+      content: "→";
+      color: var(--violet);
+    }
+
+    .family-section {
+      scroll-margin-top: 24px;
+      margin-top: 22px;
+    }
+
+    .section-card {
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .section-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: var(--violet);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .section-top p {
+      max-width: 76ch;
+    }
+
+    .section-stats {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      min-width: 180px;
+    }
+
+    .section-stats strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-stats span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .marker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(245, 245, 247, 0.58), rgba(255, 255, 255, 0.76));
+    }
+
+    .marker-card {
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .marker-card[open] {
+      border-color: rgba(124, 58, 237, 0.22);
+      box-shadow: 0 16px 30px rgba(124, 58, 237, 0.08);
+    }
+
+    .marker-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px;
+    }
+
+    .marker-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .marker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 14px;
+    }
+
+    .marker-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .marker-range {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .marker-toggle {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--lavender);
+      color: #5c3abe;
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.18s ease;
+    }
+
+    .marker-card[open] .marker-toggle {
+      transform: rotate(45deg);
+    }
+
+    .marker-copy {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .marker-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line);
+      background: rgba(245, 245, 247, 0.38);
+    }
+
+    .marker-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-box {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .meta-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .meta-box h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--violet);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .meta-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .source-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      padding: 28px 0 54px;
+    }
+
+    .footer-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: #1d1d1f;
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-card p {
+      margin: 0;
+      max-width: 70ch;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+    }
+
+    .footer-card p + p {
+      margin-top: 12px;
+    }
+
+    @keyframes fadeLift {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softPop {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .hero-shell,
+    .notice-card,
+    .family-card,
+    .method-panel,
+    .group-card {
+      animation: fadeLift 0.62s ease both;
+    }
+
+    .intro-stack,
+    .group-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .intro-stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .group-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .group-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .group-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .group-card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .group-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .group-list li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .group-list li::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .method-panel {
+      padding: 22px;
+      border-radius: var(--radius-xl);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .method-panel > h3 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+
+    .method-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin: 16px 0 0;
+      padding: 0 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .method-list li {
+      padding-left: 4px;
+      line-height: 1.6;
+    }
+
+    .family-card {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    button.family-card {
+      font: inherit;
+    }
+
+    .family-trigger {
+      border: 0;
+      background: transparent;
+      appearance: none;
+    }
+
+    .family-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color 0.22s ease;
+    }
+
+    .family-hint::after {
+      content: "↗";
+      color: var(--violet);
+      transition: transform 0.22s ease;
+    }
+
+    .family-card:hover .family-chip {
+      transform: translateY(-1px);
+      background: var(--violet);
+      color: var(--white);
+    }
+
+    .family-card:hover h3 {
+      color: #2f155e;
+      transform: translateY(-1px);
+    }
+
+    .family-card:hover .family-hint {
+      color: #2f155e;
+    }
+
+    .family-card:hover .family-hint::after {
+      transform: translate(4px, -2px);
+    }
+
+    .family-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .family-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .family-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(29, 29, 31, 0.58);
+      backdrop-filter: blur(10px);
+    }
+
+    .family-modal__panel {
+      position: relative;
+      width: min(1080px, 100%);
+      max-height: min(90vh, 920px);
+      overflow: auto;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(245, 245, 247, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 28px 70px rgba(29, 29, 31, 0.22);
+      animation: softPop 0.24s ease both;
+    }
+
+    .family-modal__close {
+      position: sticky;
+      top: 14px;
+      margin-left: auto;
+      margin-right: 14px;
+      margin-top: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      font: inherit;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 14px 24px rgba(29, 29, 31, 0.08);
+    }
+
+    .family-modal__content {
+      padding: 0 22px 24px;
+    }
+
+    .family-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+      margin-top: -18px;
+      padding-bottom: 20px;
+    }
+
+    .family-head-copy h3 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .family-head-copy p {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .family-badges {
+      display: grid;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .family-badge {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+    }
+
+    .family-badge strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .family-badge span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .family-focus {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(237, 233, 254, 0.72);
+      border: 1px solid rgba(124, 58, 237, 0.12);
+    }
+
+    .family-focus p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .focus-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .focus-chip,
+    .marker-pill,
+    .range-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 58, 237, 0.12);
+      background: rgba(255, 255, 255, 0.88);
+      color: #5c3abe;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(124, 58, 237, 0.18);
+      background: rgba(124, 58, 237, 0.09);
+      color: #5c3abe;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .context-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .focus-chip::before,
+    .marker-pill::before,
+    .range-pill::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .family-guardrail {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .family-marker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .marker-card summary {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .marker-body-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      margin-bottom: 14px;
+    }
+
+    .context-note {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(237, 233, 254, 0.58);
+      border: 1px solid rgba(124, 58, 237, 0.12);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .meta-box h4 {
+      margin-bottom: 6px;
+    }
+
+    .meta-box p {
+      line-height: 1.58;
+    }
+
+    @media (max-width: 1120px) {
+      .hero-grid,
+      .nuance-grid,
+      .method-grid,
+      .marker-grid,
+      .group-grid,
+      .family-marker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-shell,
+      .section-top,
+      .marker-grid {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .hero-grid,
+      .section-top,
+      .nuance-grid,
+      .method-grid,
+      .family-grid,
+      .marker-grid,
+      .marker-meta,
+      .group-grid,
+      .intro-stack,
+      .family-head,
+      .family-marker-grid,
+      .method-list {
+        grid-template-columns: 1fr;
+      }
+
+      .section-stats {
+        min-width: auto;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .family-badges {
+        min-width: auto;
+      }
+
+      .family-meta {
+        position: static;
+        margin-bottom: 18px;
+      }
+
+      .family-card h3,
+      .family-card p {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(calc(100% - 20px), var(--max-width));
+      }
+
+      .hero {
+        padding-top: 20px;
+      }
+
+      .hero-shell {
+        padding: 20px;
+        border-radius: 24px;
+      }
+
+      .notice-card,
+      .mini-card,
+      .method-card,
+      .family-card {
+        padding: 18px 18px 24px 22px;
+      }
+
+      .section-top,
+      .marker-grid {
+        padding: 16px;
+      }
+
+      .marker-card summary,
+      .marker-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-shell">
+          <div class="hero-grid">
+            <div>
+              <span class="eyebrow">RECODE coaching</span>
+              <div class="accent-line"></div>
+              <h1>Comprendre un bilan sanguin sans le surinterpréter.</h1>
+              <p class="hero-intro">Le but ici, c’est de t’aider à y voir plus clair. Pas de transformer un bilan en verdict rapide, et pas de te laisser conclure seule. Un bilan se lit toujours avec du contexte, et seul un médecin peut l’interpréter médicalement.</p>
+              <p class="hero-intro">Tu vas surtout trouver des repères de compréhension et des repères souvent visés comme optimaux. Ils ne correspondent pas forcément aux plages labo de ton bilan, donc regarde toujours l’unité, le contexte et l’évolution dans le temps avant de comparer.</p>
+            </div>
+            <div class="hero-side">
+              <div class="intro-stack">
+                <article class="notice-card">
+                  <strong>Ce que cette page t’apporte</strong>
+                  <p>Du contexte, du vocabulaire simple et une meilleure lecture d’ensemble, pour que tu comprennes mieux ce que tu regardes avant d’en parler avec un professionnel de santé et avec moi dans le coaching.</p>
+                </article>
+                <article class="notice-card">
+                  <strong>Ce que cette page ne doit pas faire</strong>
+                  <p>Te faire conclure trop vite. Elle ne remplace ni un diagnostic, ni une interprétation médicale, ni une consultation. Il y a beaucoup de marqueurs, donc une erreur reste toujours possible: en cas de doute, tu m’en parles et tu fais valider médicalement.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Nuances</span>
+            <h2>Ce qui peut biaiser la lecture d’une prise de sang</h2>
+            <p class="section-copy">Avant de commenter un chiffre, il faut regarder le terrain. Chez une femme sportive, un écart peut parfois parler surtout du contexte du test, pas forcément d’un problème à lui seul.</p>
+          </div>
+        </div>
+        <div class="group-grid">
+          <article class="group-card">
+            <span class="kicker">Nuance 01</span>
+            <h3>Le moment du test change déjà beaucoup de choses</h3>
+            <p>Un entraînement récent, la phase du cycle ou un moment de stress peuvent déjà déplacer certains résultats.</p>
+            <ul class="group-list">
+              <li>Le chiffre ne raconte pas la même histoire selon quand le bilan a été fait.</li>
+            </ul>
+          </article>
+          <article class="group-card">
+            <span class="kicker">Nuance 02</span>
+            <h3>La préparation au bilan peut aussi fausser la lecture</h3>
+            <p>Le jeûne, l’hydratation et la façon dont le bilan a été préparé peuvent rendre un résultat plus trompeur qu’il n’en a l’air.</p>
+            <ul class="group-list">
+              <li>Un bon chiffre mal préparé peut donner une mauvaise impression, et l’inverse aussi.</li>
+            </ul>
+          </article>
+          <article class="group-card">
+            <span class="kicker">Nuance 03</span>
+            <h3>Un bilan se lit toujours en contexte</h3>
+            <p>La norme seule ne suffit pas. Les symptômes, l’évolution dans le temps, l’unité utilisée et le profil global comptent autant que le chiffre lui-même.</p>
+            <ul class="group-list">
+              <li>Un résultat isolé n’a presque jamais assez de poids pour conclure à lui seul.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Méthode</span>
+            <h2>Comment lire intelligemment un bilan</h2>
+            <p class="section-copy">La logique ici n’est pas “haut = problème, bas = problème”. On part d’un chiffre, puis on reconstruit l’histoire autour.</p>
+          </div>
+        </div>
+        <article class="method-panel">
+          <span class="kicker">La logique de lecture</span>
+          <h3>Un bon bilan se lit comme une enquête, pas comme un feu rouge.</h3>
+          <ol class="method-list">
+            <li>Repère ce qui sort du cadre.</li>
+            <li>Replace le chiffre dans le contexte.</li>
+            <li>Croise avec les autres marqueurs utiles.</li>
+            <li>Évite de conclure sur un résultat isolé.</li>
+            <li>Si besoin, fais interpréter médicalement.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Bibliothèque</span>
+            <h2>Parcourir les grandes familles</h2>
+            <p class="section-copy">Tu peux suivre le fil de la page, ou ouvrir directement la famille qui t’intéresse. L’idée reste la même: comprendre mieux, sans surinterpréter. Les badges <strong>À contextualiser</strong> signalent les marqueurs qui se lisent encore moins bien seuls.</p>
+          </div>
+        </div>
+        <div class="family-grid" id="family-nav"></div>
+      </div>
+    </section>
+
+    <div class="family-modal" id="family-modal" aria-hidden="true">
+      <div class="family-modal__backdrop" data-close-modal></div>
+      <div class="family-modal__panel" role="dialog" aria-modal="true" aria-labelledby="family-modal-title">
+        <button class="family-modal__close" type="button" aria-label="Fermer" data-close-modal>×</button>
+        <div class="family-modal__content" id="family-modal-content"></div>
+      </div>
+    </div>
+
+    <section class="footer">
+        <div class="wrap">
+          <div class="footer-card">
+            <div class="accent-line"></div>
+          <p>Les repères affichés ici sont surtout des repères de lecture, souvent pensés comme des repères optimaux. Ils ne correspondent pas forcément aux intervalles de référence du laboratoire. En cas de symptôme, de doute, d’anomalie persistante ou d’interprétation complexe, l’avis médical reste prioritaire.</p>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <script>
+    const families = [
+      {
+        id: "hematies-fer",
+        label: "Hématies, fer, B12, folates",
+        chip: "15 marqueurs",
+        eyebrow: "Énergie et transport d’oxygène",
+        intro: "Cette famille t’aide à mieux comprendre fatigue, transport d’oxygène, pertes sanguines et statut en fer, B12 ou folates. Ici, une ferritine ou une hémoglobine ne se lit jamais seule.",
+        markers: [
+          {
+            name: "RBC",
+            range: "3,77 à 5,28 x10^6/uL",
+            what: "Le nombre de globules rouges, qui participent au transport de l’oxygène.",
+            high: "Érythrocytose et usage d’androgènes dans les documents.",
+            low: "Pertes de sang, anémie martiale, anémie liée au B12, B6 ou acide folique.",
+            readWith: "Hémoglobine, hématocrite, VGM et marqueurs du fer.",
+            nuance: "Chez la femme, les pertes menstruelles font partie du contexte à ne pas oublier."
+          },
+          {
+            name: "Hémoglobine",
+            range: "11,1 à 15,9 g/dL",
+            what: "Le composant du globule rouge qui transporte l’oxygène.",
+            high: "Érythrocytose et usage d’androgènes.",
+            low: "Carence en fer selon les notes, et plus largement contexte de pertes sanguines.",
+            readWith: "RBC, hématocrite et bilan martial.",
+            nuance: "Une mauvaise hydratation peut concentrer artificiellement la valeur."
+          },
+          {
+            name: "Hématocrite",
+            range: "34 à 44,6 %",
+            what: "Le pourcentage de globules rouges dans le sang total.",
+            high: "Déshydratation, érythrocytose, usage d’androgènes.",
+            low: "Carence en fer et pertes de sang.",
+            readWith: "RBC, hémoglobine et état d’hydratation.",
+            nuance: "Chez l’athlète, le volume plasmatique et l’hydratation changent la lecture."
+          },
+          {
+            name: "VGM / MCV",
+            range: "79 à 97 fL",
+            what: "La taille moyenne des globules rouges.",
+            high: "Anémie liée au B12 ou aux folates, déshydratation.",
+            low: "Anémie martiale et pertes de sang.",
+            readWith: "RDW, hémoglobine, ferritine, B12 et folates.",
+            nuance: "Utile surtout pour orienter vers le type d’anémie, pas pour conclure seul."
+          },
+          {
+            name: "MCH",
+            range: "26,6 à 33,0 pg",
+            what: "Le poids moyen d’hémoglobine dans un globule rouge.",
+            high: "Les notes l’associent plutôt aux anémies B12 et folates.",
+            low: "Anémie martiale et anémie liée à la B6.",
+            readWith: "MCHC, VGM, hémoglobine.",
+            nuance: "C’est un indice de contexte plus qu’un marqueur à interpréter isolément."
+          },
+          {
+            name: "MCHC",
+            range: "31,5 à 35,7 g/dL",
+            what: "La concentration moyenne d’hémoglobine dans les globules rouges.",
+            high: "Anémie liée au B12 ou aux folates, déshydratation.",
+            low: "Pertes de sang et anémie liée à la B6 dans le document.",
+            readWith: "MCH, VGM et RDW.",
+            nuance: "Comme les autres indices érythrocytaires, il sert surtout à affiner une histoire déjà suggérée."
+          },
+          {
+            name: "RDW",
+            range: "11,7 à 15,4 %",
+            what: "La variabilité de taille des globules rouges.",
+            high: "Carence en fer, B12 ou folates.",
+            low: "Le document ne le considère pas comme un problème en soi.",
+            readWith: "VGM, hémoglobine, ferritine, folates.",
+            nuance: "Intéressant quand les globules rouges n’ont pas tous le même profil."
+          },
+          {
+            name: "Plaquettes",
+            range: "150 à 450 x10^3/uL",
+            what: "Les composants impliqués dans la coagulation.",
+            high: "Érythrocytose, usage d’androgènes, états inflammatoires.",
+            low: "Pertes de sang dans les notes.",
+            readWith: "CRP, leucocytes, contexte inflammatoire.",
+            nuance: "Elles peuvent bouger avec l’inflammation ou l’entraînement."
+          },
+          {
+            name: "Fer sérique",
+            range: "50 à 100 ug/dL",
+            what: "La quantité de fer liée à la transferrine dans le sérum.",
+            high: "Peut rester normale ou haute selon le contexte, ce n’est pas le reflet de tout le fer corporel.",
+            low: "Carence martiale dans le document.",
+            readWith: "Ferritine, saturation de la transferrine, TIBC.",
+            nuance: "Le document rappelle qu’il est influencé par l’apport et ne résume pas le stock total."
+          },
+          {
+            name: "Ferritine",
+            range: "50 à 150 ng/mL",
+            what: "La forme de stockage du fer.",
+            high: "Inflammation ou stress récent, pas uniquement “bon stock”.",
+            low: "Faible stockage martial.",
+            readWith: "Fer sérique, saturation de la transferrine, TIBC, CRP.",
+            nuance: "La ferritine est aussi un marqueur de phase aiguë, donc un entraînement ou une infection peut brouiller le message."
+          },
+          {
+            name: "Saturation de la transferrine",
+            range: "20 à 45 %",
+            what: "La part des protéines de transport du fer réellement occupées.",
+            high: "Le document ne met pas l’accent dessus pour ce public.",
+            low: "Carence martiale.",
+            readWith: "Fer sérique et TIBC.",
+            nuance: "Elle aide à différencier une histoire de fer d’une histoire plutôt B12/folates."
+          },
+          {
+            name: "TIBC",
+            range: "250 à 350 ug/dL",
+            what: "La capacité totale de liaison du fer.",
+            high: "Plus de sites de transport disponibles, ce qui va dans le sens d’un manque de fer.",
+            low: "Le document ne le met pas au premier plan ici.",
+            readWith: "Fer sérique et saturation de la transferrine.",
+            nuance: "Il prend surtout du sens dans un bilan martial complet."
+          },
+          {
+            name: "Acide méthylmalonique",
+            range: "< 300 nmol/L",
+            what: "Un intermédiaire métabolique utilisé pour mieux apprécier le statut en B12.",
+            high: "Carence en B12 dans les notes.",
+            low: "Lecture non problématique dans la ressource.",
+            readWith: "B12 sérique si présent, homocystéine.",
+            nuance: "Les documents le jugent plus utile que la simple B12 sérique pour confirmer une vraie insuffisance."
+          },
+          {
+            name: "Folate sérique",
+            range: "Repère non mis en avant comme le plus fiable",
+            what: "Une mesure du folate circulant.",
+            high: "Le document ne l’utilise pas comme élément central.",
+            low: "Peut orienter vers une carence en folates.",
+            readWith: "Homocystéine, VGM, RDW, contexte clinique.",
+            nuance: "Les notes disent explicitement que ce n’est pas le meilleur prédicteur du statut réel."
+          },
+          {
+            name: "Homocystéine",
+            range: "< 8 optimal dans le document",
+            what: "Un intermédiaire des voies de méthylation et du métabolisme de la méthionine.",
+            high: "Inflammation, stress oxydatif, gène MTHFR, déficit en B12, folates ou B6.",
+            low: "Pas de lecture particulière signalée dans les notes.",
+            readWith: "B12, folates, B6, contexte de coagulation et cardiovasculaire.",
+            nuance: "Le document le présente comme plus utile que le B12 sérique ou le folate sérique pour affiner certaines carences."
+          }
+        ]
+      },
+      {
+        id: "inflammation",
+        label: "Inflammation et immunité",
+        chip: "6 marqueurs",
+        eyebrow: "Réponse immune et inflammation",
+        intro: "Cette famille permet surtout d’éviter les raccourcis. Chez une pratiquante de musculation, une élévation peut refléter une infection, une inflammation, mais aussi simplement un entraînement récent ou une récupération incomplète.",
+        markers: [
+          {
+            name: "Leucocytes / WBC",
+            range: "3,4 à 10,8 x10^3/uL",
+            what: "Les cellules immunitaires globales.",
+            high: "Entraînement intense, inflammation, dysfonction surrénalienne, infection aiguë.",
+            low: "Infection chronique, troubles auto-immuns, déficits en B12, B6, folates, carence en fer, usage d’AAS selon le document.",
+            readWith: "CRP et différentiel leucocytaire.",
+            nuance: "Un chiffre haut après un gros bloc d’entraînement ne raconte pas la même chose qu’un chiffre haut au repos."
+          },
+          {
+            name: "hs-CRP",
+            range: "< 1,0 mg/L ; 1 à 3 moyen ; > 3 élevé dans le document",
+            what: "Une protéine produite par le foie lors d’une inflammation systémique.",
+            high: "Inflammation, infection virale ou bactérienne.",
+            low: "Pas de lecture problématique particulière dans les notes.",
+            readWith: "Leucocytes, entraînement récent, début des règles.",
+            nuance: "Le document rappelle qu’elle peut être augmentée au début des menstruations et après l’entraînement."
+          },
+          {
+            name: "Neutrophiles",
+            range: "Pas de plage chiffrée détaillée dans le document",
+            what: "La part du différentiel souvent reliée aux dommages cellulaires, à l’inflammation et aux infections bactériennes.",
+            high: "Inflammation cellulaire, infections bactériennes, réponse à l’entraînement.",
+            low: "Le document note que les athlètes peuvent parfois être plus bas.",
+            readWith: "WBC global et contexte d’entraînement.",
+            nuance: "Le support compare les neutrophiles à un “service d’urgence”: ils montent facilement quand le terrain est stressé."
+          },
+          {
+            name: "Lymphocytes",
+            range: "Pas de plage chiffrée détaillée dans le document",
+            what: "Une composante du différentiel reliée à l’immunité adaptative et souvent aux contextes viraux.",
+            high: "Contexte viral dans les notes.",
+            low: "Non détaillé spécifiquement dans les documents fournis.",
+            readWith: "WBC et symptomes infectieux.",
+            nuance: "Ils aident surtout à préciser le type de réponse immune, pas à conclure seuls."
+          },
+          {
+            name: "Monocytes",
+            range: "Pas de plage chiffrée détaillée dans le document",
+            what: "Une fraction du différentiel associée dans les notes aux tissus, au terrain bactérien systémique et à la formation de foam cells avec le LDL.",
+            high: "Réponse à l’entraînement dans la ressource.",
+            low: "Non détaillé dans les notes.",
+            readWith: "Profil inflammatoire global et lipides si nécessaire.",
+            nuance: "Le document les place dans une logique de contexte, pas comme un marqueur à dramatiser isolément."
+          },
+          {
+            name: "Éosinophiles / Basophiles",
+            range: "Pas de plage chiffrée détaillée dans le document",
+            what: "Des sous-populations du différentiel liées notamment à la protection parasitaire et aux réactions allergiques.",
+            high: "Terrain allergique, IBS et protection parasitaire dans les notes.",
+            low: "Non détaillé dans la ressource.",
+            readWith: "Différentiel complet et contexte digestif ou allergique.",
+            nuance: "Ces lignes sont utiles pour nuancer une histoire immune, pas pour créer une interprétation globale à elles seules."
+          }
+        ]
+      },
+      {
+        id: "foie",
+        label: "Fonction hépatique",
+        chip: "10 marqueurs",
+        eyebrow: "Foie, protéines et enzymes",
+        intro: "Si tu fais de la musculation, certaines enzymes dites “hépatiques” peuvent monter après l’entraînement alors que le signal vient surtout du muscle. Ici, croiser les marqueurs est indispensable.",
+        markers: [
+          {
+            name: "Albumine",
+            range: "3,5 à 5,5 g/dL",
+            what: "Une protéine produite par le foie qui participe notamment à la pression osmotique du sang.",
+            high: "Déshydratation.",
+            low: "Dysfonction hépatique.",
+            readWith: "Globulines, protéines totales, hydratation.",
+            nuance: "Le document rappelle que la déshydratation peut suffire à la faire paraître plus haute."
+          },
+          {
+            name: "Globulines",
+            range: "1,5 à 4,5 g/dL",
+            what: "Un groupe de protéines, présenté dans les notes comme un marqueur de réactions immunitaires et de transport.",
+            high: "Hypochlorhydrie et dysfonction hépatique dans le document.",
+            low: "Peut aussi baisser après l’entraînement selon les notes générales.",
+            readWith: "Albumine et ratio A:G.",
+            nuance: "Le support explique que l’entraînement peut temporairement réduire certaines globulines."
+          },
+          {
+            name: "Ratio A:G",
+            range: "0,8 à 2",
+            what: "Le rapport entre albumine et globulines.",
+            high: "Pas mis en avant comme lecture autonome dans les notes.",
+            low: "Pas détaillé isolément.",
+            readWith: "Albumine et globulines.",
+            nuance: "Il a surtout du sens quand l’une des deux composantes bouge."
+          },
+          {
+            name: "Protéines totales",
+            range: "6,0 à 8,5 g/dL",
+            what: "La somme albumine + globulines.",
+            high: "Déshydratation.",
+            low: "Dysfonction digestive, entraînement intense, dysfonction hépatique, infection, inflammation ou détresse GI selon les notes.",
+            readWith: "Albumine, globulines et contexte digestif.",
+            nuance: "Ce n’est pas un marqueur “spécifique”, il contextualise plutôt le terrain."
+          },
+          {
+            name: "Bilirubine totale",
+            range: "0,1 à 1,2 mg/dL",
+            what: "Un déchet issu de la dégradation des globules rouges.",
+            high: "Obstacle biliaire dans les notes.",
+            low: "Inflammation GI mentionnée dans le document.",
+            readWith: "GGT, ALP et contexte hépatobiliaire.",
+            nuance: "Le document souligne que GGT, ALP et bilirubine peuvent rester stables même si AST/ALT montent après entraînement."
+          },
+          {
+            name: "GGT",
+            range: "< 50 IU/L",
+            what: "Une enzyme présentée comme très spécifique d’une cholestase hépatique.",
+            high: "Cholestase.",
+            low: "Hyperthyroïdie ou magnésium bas selon les notes.",
+            readWith: "ALP, bilirubine, AST et ALT.",
+            nuance: "C’est l’un des marqueurs à regarder quand AST/ALT sont hauts pour savoir si le signal paraît plus hépatique ou plus musculaire."
+          },
+          {
+            name: "ALP / phosphatase alcaline",
+            range: "25 à 150 IU/L",
+            what: "Une enzyme présente dans le foie, l’os et l’intestin.",
+            high: "Atteinte hépatique ou problème de flux biliaire.",
+            low: "Zinc, magnésium ou vitamine C bas selon le document.",
+            readWith: "GGT, bilirubine et contexte osseux ou digestif.",
+            nuance: "Elle n’est pas spécifique du foie à elle seule."
+          },
+          {
+            name: "AST",
+            range: "0 à 40 IU/L",
+            what: "Une enzyme présente dans le foie, le cœur, le muscle squelettique et le rein.",
+            high: "Atteinte du cœur, du foie ou dommage musculaire.",
+            low: "Vitamine B6 basse dans les notes.",
+            readWith: "ALT, GGT, CK.",
+            nuance: "Chez une pratiquante de musculation, AST peut monter simplement à cause d’un entraînement de résistance."
+          },
+          {
+            name: "ALT",
+            range: "0 à 55 IU/L",
+            what: "Une enzyme plus centrée sur le foie dans les notes, mais pas totalement spécifique.",
+            high: "Atteinte hépatique.",
+            low: "Vitamine B6 basse selon la ressource.",
+            readWith: "AST, GGT, ALP, bilirubine.",
+            nuance: "Le document précise que chez des pratiquants de résistance, AST et ALT peuvent rester élevées plusieurs jours après l’entraînement."
+          },
+          {
+            name: "Créatine kinase / CK",
+            range: "~50 à 1000 U/L",
+            what: "Une enzyme surtout présente dans le muscle squelettique et le cœur.",
+            high: "Dommage musculaire, rhabdomyolyse, question rénale, injections selon les notes.",
+            low: "Pas de lecture particulière signalée.",
+            readWith: "AST, ALT, potassium et contexte d’entraînement.",
+            nuance: "Très utile pour rappeler qu’un profil AST/ALT élevé peut venir du muscle et non du foie."
+          }
+        ]
+      },
+      {
+        id: "reins-mineraux",
+        label: "Reins, électrolytes, minéraux",
+        chip: "12 marqueurs",
+        eyebrow: "Filtration, hydratation, équilibre minéral",
+        intro: "Dans cette famille, les deux pièges fréquents sont la déshydratation et l’effet de la masse maigre sur certains marqueurs de fonction rénale. Une lecture trop rapide peut surinterpréter le résultat.",
+        markers: [
+          {
+            name: "Créatinine",
+            range: "0,8 à 1,5 mg/dL",
+            what: "Un sous-produit du métabolisme de la créatine, utilisé pour estimer la filtration rénale.",
+            high: "Masse maigre élevée, dysfonction rénale.",
+            low: "Pas mis en avant dans les notes.",
+            readWith: "eGFR, cystatine C, hydratation.",
+            nuance: "Chez les personnes plus musclées, la créatinine peut être plus haute sans traduire à elle seule un problème rénal."
+          },
+          {
+            name: "BUN",
+            range: "6 à 20 mg/dL",
+            what: "La quantité d’urée dans le sang.",
+            high: "Déshydratation, apports protéiques élevés, dysfonction rénale, obstruction urinaire.",
+            low: "Insuffisance hépatique, maladie cœliaque selon les notes.",
+            readWith: "Créatinine, ratio BUN/créatinine, hydratation.",
+            nuance: "C’est un marqueur très sensible au contexte, surtout à l’eau et aux protéines."
+          },
+          {
+            name: "Ratio BUN / créatinine",
+            range: "6 à 28",
+            what: "Un ratio utilisé pour orienter la cause d’un déséquilibre rénal.",
+            high: "> 20 prérénal et déshydratation dans les notes.",
+            low: "< 10 dommage rénal ; 10 à 20 obstruction post-rénale selon le document.",
+            readWith: "BUN, créatinine et contexte hydrique.",
+            nuance: "Ce ratio se lit mal sans connaître la quantité bue et le contexte nutritionnel."
+          },
+          {
+            name: "eGFR",
+            range: "> 60 à 90 mL/min/1,73 m²",
+            what: "Une estimation de la filtration glomérulaire calculée à partir de la créatinine, de l’âge et du sexe.",
+            high: "Pas de lecture particulière mise en avant.",
+            low: "Insuffisance rénale dans les notes.",
+            readWith: "Créatinine et cystatine C.",
+            nuance: "Le document rappelle que l’eGFR basé sur la créatinine peut être trompeur quand la masse maigre est élevée."
+          },
+          {
+            name: "Cystatine C",
+            range: "0,6 à 1 mg/L",
+            what: "Un marqueur utilisé pour estimer la fonction rénale sans être influencé par la masse maigre selon les notes.",
+            high: "Insuffisance rénale.",
+            low: "Pas d’interprétation particulière mentionnée.",
+            readWith: "eGFR et créatinine.",
+            nuance: "Le document la présente comme une voie potentiellement plus précise chez les personnes musclées."
+          },
+          {
+            name: "Sodium",
+            range: "133 à 146 mmol/L",
+            what: "Le principal cation extracellulaire, lié à l’équilibre des fluides.",
+            high: "Déshydratation, dysfonction rénale.",
+            low: "Diarrhée, hypervolémie post-show, diurétiques.",
+            readWith: "Hydratation globale et autres électrolytes.",
+            nuance: "Le contexte de volume hydrique change énormément sa lecture."
+          },
+          {
+            name: "Chlorure",
+            range: "96 à 106 mmol/L",
+            what: "Un anion sérique présenté comme inversement lié au CO2.",
+            high: "Dysfonction rénale, déshydratation.",
+            low: "Hypochlorhydrie.",
+            readWith: "CO2, sodium, contexte digestif.",
+            nuance: "À interpréter dans l’équilibre acido-basique global."
+          },
+          {
+            name: "Potassium",
+            range: "3,5 à 5,4 mmol/L",
+            what: "Un cation intracellulaire clé.",
+            high: "Insuffisance rénale, ARB, ACE, diurétiques selon les notes.",
+            low: "Diarrhée, diurétiques, refeeding syndrome.",
+            readWith: "Fonction rénale et contexte digestif.",
+            nuance: "C’est un marqueur sensible, mais il se lit toujours avec le reste du bilan et le contexte clinique."
+          },
+          {
+            name: "Magnésium",
+            range: "1,5 à 2,5 mEq/L",
+            what: "Un minéral impliqué dans la production d’énergie et l’activation de la vitamine D.",
+            high: "Peu fréquent selon les notes.",
+            low: "Diabète, diarrhée, refeeding syndrome, IPP, troubles GI.",
+            readWith: "Vitamine D, symptômes, contexte digestif.",
+            nuance: "Le document rappelle aussi qu’il peut baisser après entraînement via son utilisation musculaire."
+          },
+          {
+            name: "Phosphore",
+            range: "2,5 à 4,5 mg/dL",
+            what: "Un minéral lié à l’os, à l’ATP et au terrain digestif.",
+            high: "Maladie rénale, hypoparathyroïdie.",
+            low: "Hyperparathyroïdie, déficit en vitamine D.",
+            readWith: "Calcium, vitamine D et contexte rénal.",
+            nuance: "Il devient plus parlant quand il est lu avec calcium et vitamine D."
+          },
+          {
+            name: "Calcium",
+            range: "8,5 à 10,5 mg/dL",
+            what: "Un minéral impliqué dans la minéralisation osseuse et la contraction musculaire.",
+            high: "Toxicité vitamine D, néphrocalcinose selon les notes.",
+            low: "Albumine basse, déficit en vitamine D, hypoparathyroïdie.",
+            readWith: "Albumine, phosphore, vitamine D.",
+            nuance: "Un calcium “sérique” se lit mal sans connaître l’albumine."
+          },
+          {
+            name: "CO2",
+            range: "20 à 29 mmol/L",
+            what: "Un repère de l’équilibre acido-basique.",
+            high: "Apnée du sommeil, vomissements dans le document.",
+            low: "Carence en thiamine, diabète, acidose métabolique.",
+            readWith: "Chlorure et contexte respiratoire ou métabolique.",
+            nuance: "Il sert surtout à lire l’équilibre d’ensemble plutôt qu’un problème isolé."
+          }
+        ]
+      },
+      {
+        id: "glycemie-lipides",
+        label: "Glycémie, insuline, lipides",
+        chip: "9 marqueurs",
+        eyebrow: "Métabolisme glucidique et lipidique",
+        intro: "Cette famille t’aide à lire le terrain métabolique. Sommeil, jeûne, hydratation, phase du cycle et entraînement peuvent déjà modifier certains chiffres, donc la nuance reste nécessaire ici aussi.",
+        markers: [
+          {
+            name: "Glucose à jeun",
+            range: "70 à 99 mg/dL ou 3,9 à 5,5 mmol/L ; optimal 75 à 90 mg/dL",
+            what: "Une photo instantanée du glucose sanguin au moment du test.",
+            high: "Pré-diabète et diabète selon les seuils du document, mais aussi manque de sommeil, déshydratation ou contexte de stress.",
+            low: "Pas détaillé dans les notes fournies.",
+            readWith: "Insuline à jeun, HOMA-IR, HbA1c.",
+            nuance: "Le document précise qu’il doit être lu en condition de jeûne, et qu’un manque de sommeil ou une mauvaise hydratation peuvent déjà le déplacer."
+          },
+          {
+            name: "HbA1c",
+            range: "< 5,7 % dans le document",
+            what: "La moyenne du glucose sur environ trois mois.",
+            high: "Pré-diabète ou diabète selon les seuils présentés.",
+            low: "Pas de lecture problématique détaillée dans la ressource.",
+            readWith: "Glucose à jeun, insuline à jeun.",
+            nuance: "Contrairement au glucose à jeun, ce marqueur ne raconte pas seulement l’instant du test."
+          },
+          {
+            name: "Insuline à jeun",
+            range: "2 à 20 mIU/mL ; optimal < 8 mIU/mL",
+            what: "La quantité d’insuline produite à jeun.",
+            high: "Moins bonne sensibilité à l’insuline dans la logique des notes.",
+            low: "Pas détaillé comme problème central ici.",
+            readWith: "Glucose à jeun et HOMA-IR.",
+            nuance: "L’intérêt est moins le chiffre seul que sa relation avec le glucose."
+          },
+          {
+            name: "HOMA-IR",
+            range: "< 1,0 optimal ; > 1,9 résistance précoce ; > 2,9 résistance significative",
+            what: "Un indice qui estime la quantité d’insuline nécessaire pour garder le glucose sous contrôle.",
+            high: "Terrain d’insulinorésistance.",
+            low: "Bonne sensibilité à l’insuline selon le document.",
+            readWith: "Glucose et insuline à jeun.",
+            nuance: "Dans les documents, c’est l’un des outils les plus utiles pour parler de sensibilité à l’insuline."
+          },
+          {
+            name: "Triglycérides",
+            range: "< 150 mg/dL ; optimal < 100 mg/dL",
+            what: "Des acides gras circulants liés notamment au métabolisme énergétique hépatique.",
+            high: "Hypothyroïdie, problèmes métaboliques et diabète dans les notes.",
+            low: "Pas détaillé comme inquiétant dans la ressource.",
+            readWith: "Glucose, insuline, HDL, thyroïde.",
+            nuance: "Le document note aussi qu’ils peuvent diminuer en phase lutéale."
+          },
+          {
+            name: "LDL-C",
+            range: "< 100 mg/dL",
+            what: "La fraction utilisée pour livrer le cholestérol aux tissus.",
+            high: "Le document en fait un axe important d’intervention métabolique.",
+            low: "Pas détaillé comme problème central.",
+            readWith: "HDL, triglycérides, éventuellement test NMR si nécessaire.",
+            nuance: "Les notes précisent que si le LDL est normal, il n’est pas forcément utile d’aller plus loin d’emblée."
+          },
+          {
+            name: "HDL-C",
+            range: "Femmes 40 à 50 mg/dL ; repère optimal > 60 mg/dL",
+            what: "La fraction associée au transport du cholestérol vers le foie.",
+            high: "Non détaillé comme problématique ici.",
+            low: "Le document l’utilise plutôt comme un marqueur à soutenir.",
+            readWith: "Triglycérides et cholestérol total.",
+            nuance: "Le HDL peut diminuer en phase lutéale selon le support."
+          },
+          {
+            name: "Cholestérol total",
+            range: "< 200 mg/dL ; 200 à 239 mg/dL zone intermédiaire dans le document",
+            what: "Le contenu global LDL + HDL.",
+            high: "Peut signaler un terrain lipidique à approfondir.",
+            low: "Non détaillé comme axe majeur dans les notes.",
+            readWith: "LDL, HDL et triglycérides.",
+            nuance: "Pris seul, il est beaucoup moins utile que le profil complet."
+          },
+          {
+            name: "Test lipidique NMR",
+            range: "1138 à 1409 nmol/L ; repère < 1020 nmol/L",
+            what: "Une mesure du nombre de particules lipoprotéiques, présentée comme plus prédictive du risque que le simple cholestérol.",
+            high: "Risque cardiovasculaire potentiellement plus défavorable.",
+            low: "Profil plus rassurant selon la logique des notes.",
+            readWith: "LDL-C et contexte cardio-métabolique.",
+            nuance: "Le document le réserve plutôt aux cas où le profil mérite d’être précisé."
+          }
+        ]
+      },
+      {
+        id: "hormones-sexuelles",
+        label: "Hormones sexuelles",
+        chip: "9 marqueurs",
+        eyebrow: "Cycle, ovulation, terrain hormonal",
+        intro: "C’est l’une des familles les plus sensibles au moment du cycle. Pour lire l’estradiol ou la progestérone, le timing change beaucoup la signification du résultat.",
+        markers: [
+          {
+            name: "Testostérone totale",
+            range: "50 à 100 ng/dL",
+            what: "Une hormone impliquée dans le cerveau, l’énergie, la libido et l’anabolisme musculaire selon le document.",
+            high: "SOPK, TRT, stress chronique, obésité.",
+            low: "Contraception, aménorrhée hypothalamique, ménopause.",
+            readWith: "Testostérone libre, SHBG, DHEA-S.",
+            nuance: "Sa lecture gagne en précision quand on sait aussi quelle part est libre ou liée."
+          },
+          {
+            name: "Testostérone libre",
+            range: "1 à 2,0 pg/mL",
+            what: "La fraction active capable de se fixer sur le récepteur androgénique.",
+            high: "SOPK, insulinorésistance, usage d’AAS.",
+            low: "Contraception, très bonne sensibilité à l’insuline, diète très basse en glucides, déficit en bore selon les notes.",
+            readWith: "Testostérone totale et SHBG.",
+            nuance: "Le total et le libre ne racontent pas toujours la même chose."
+          },
+          {
+            name: "SHBG",
+            range: "24,6 à 122,0 nmol/L",
+            what: "La protéine de liaison qui transporte notamment la testostérone.",
+            high: "Contraception, bonne sensibilité à l’insuline, diète basse en glucides, déficit en bore dans le document.",
+            low: "Le document l’inscrit indirectement dans les profils plus androgéniques ou insulinorésistants.",
+            readWith: "Testostérone totale et libre.",
+            nuance: "Elle aide à comprendre pourquoi une testostérone totale “correcte” ne veut pas forcément dire que la fraction active l’est aussi."
+          },
+          {
+            name: "DHEA-S",
+            range: "150 à 300 micrograms/dL",
+            what: "Un précurseur surrénalien de l’estradiol et de la testostérone.",
+            high: "SOPK dans les notes.",
+            low: "Insuffisance surrénalienne.",
+            readWith: "Cortisol, testostérone, contexte de stress.",
+            nuance: "C’est un pont utile entre terrain surrénalien et terrain sexuel."
+          },
+          {
+            name: "Estradiol",
+            range: "40 à 230 pg/mL",
+            what: "Une hormone impliquée dans le cerveau, l’os, le cœur et la fonction musculaire selon le document.",
+            high: "Troubles GI, hypothyroïdie, xénoestrogènes, obésité.",
+            low: "Contraception, aménorrhée hypothalamique, ménopause.",
+            readWith: "Progestérone, LH, FSH et phase du cycle.",
+            nuance: "Le chiffre n’a de valeur que si le moment du cycle est clair."
+          },
+          {
+            name: "Progestérone",
+            range: "4 à 23 ng/mL",
+            what: "Une hormone associée dans les notes à l’humeur, au sommeil et à la régulation menstruelle.",
+            high: "Grossesse, HRT, tumeurs ovariennes dans le document.",
+            low: "Faible ovulation, contraception, aménorrhée hypothalamique, ménopause, stress élevé, hypothyroïdie, prolactine élevée.",
+            readWith: "Estradiol, LH et moment du cycle.",
+            nuance: "Les notes recommandent une lecture environ 7 jours avant les règles attendues pour juger le cycle ovulatoire."
+          },
+          {
+            name: "LH",
+            range: "Pré-ménopause 1,0 à 11,4 mIU/mL ; post-ménopause 7,7 à 58,5 mIU/mL",
+            what: "L’hormone qui déclenche l’ovulation et soutient la production de progestérone.",
+            high: "SOPK et insuffisance ovarienne dans le document.",
+            low: "Contraception, aménorrhée hypothalamique, ménopause, stress élevé, hypothyroïdie, prolactine élevée.",
+            readWith: "FSH, estradiol, progestérone.",
+            nuance: "La phase du cycle change la signification du chiffre."
+          },
+          {
+            name: "FSH",
+            range: "Pré-ménopause 1,7 à 7,7 mIU/mL ; post-ménopause 25,8 à 134,8 mIU/mL",
+            what: "L’hormone qui mature les follicules et participe à la formation d’estrogènes.",
+            high: "Insuffisance ovarienne.",
+            low: "Contraception, aménorrhée hypothalamique, ménopause, stress élevé, insuffisance en estradiol et androgènes selon les notes.",
+            readWith: "LH et estradiol.",
+            nuance: "Comme LH, elle se lit très mal hors contexte de cycle."
+          },
+          {
+            name: "Prolactine",
+            range: "< 25 ng/mL",
+            what: "Une hormone hypophysaire qui module la réponse au stress et influence les autres axes hormonaux.",
+            high: "Prolactinome, grossesse, stress élevé, usage d’AAS, entraînement, dopamine basse, SOPK, antidépresseurs, thyroïde basse, B6 basse.",
+            low: "Pas d’axe majeur détaillé dans les notes.",
+            readWith: "TSH, cycle, stress et symptômes.",
+            nuance: "Le document la relie explicitement au stress et à l’entraînement, donc le contexte du prélèvement compte."
+          }
+        ]
+      },
+      {
+        id: "thyroide-stress-vitd",
+        label: "Thyroïde, stress, vitamine D",
+        chip: "8 marqueurs",
+        eyebrow: "Axe thyroïdien et adaptation",
+        intro: "Cette famille recoupe énergie, disponibilité, stress et terrain auto-immun. La thyroïde ne se lit pas via un seul chiffre, et le stress ou une faible disponibilité énergétique peuvent déplacer le tableau.",
+        markers: [
+          {
+            name: "TSH",
+            range: "0,3 à 2,5 mIU/L",
+            what: "Le signal envoyé par l’hypophyse à la thyroïde.",
+            high: "Hashimoto, goitre, stress élevé, déficit en vitamine D, carence en fer, cortisol élevé, DHEA basse, contraception dans les notes.",
+            low: "< 0,3 mIU/L dans l’hyperthyroïdie selon le document.",
+            readWith: "fT3, fT4, anticorps thyroïdiens.",
+            nuance: "Le document évoque aussi des états de stress élevé et de basse disponibilité énergétique pour interpréter le terrain thyroïdien."
+          },
+          {
+            name: "fT3",
+            range: "3,5 à 4,3 pg/mL",
+            what: "La forme active de l’hormone thyroïdienne.",
+            high: "Hyperthyroïdie, usage d’hormones thyroïdiennes, HGH.",
+            low: "Conditions de stress élevé et basse disponibilité énergétique dans le document.",
+            readWith: "TSH, fT4, rT3.",
+            nuance: "C’est un marqueur intéressant quand on veut voir comment le corps active réellement l’axe thyroïdien."
+          },
+          {
+            name: "fT4",
+            range: "1,3 à 1,8 ng/dL",
+            what: "La forme inactive précurseur qui doit être convertie ensuite.",
+            high: "Les notes la lisent surtout avec le reste de l’axe plutôt qu’isolément.",
+            low: "À replacer avec TSH et fT3.",
+            readWith: "TSH, fT3, rT3.",
+            nuance: "Elle seule ne dit pas comment la conversion se fait."
+          },
+          {
+            name: "rT3",
+            range: "< 15 ng/dL",
+            what: "Un métabolite inactif du T4, présenté comme réponse au stress pour préserver l’énergie.",
+            high: "Réponse adaptative au stress selon le document.",
+            low: "Non détaillé comme problème central.",
+            readWith: "fT3, fT4, cortisol.",
+            nuance: "Il sert surtout à comprendre comment le corps arbitre l’énergie dans un contexte de stress."
+          },
+          {
+            name: "Anti-TPO",
+            range: "< 35 IU/mL",
+            what: "Un anticorps dirigé contre la thyroperoxydase.",
+            high: "Hashimoto, déficit en vitamine D, carence en fer, déficit en zinc selon les notes.",
+            low: "Pas problématique ici.",
+            readWith: "TSH, fT3, fT4 et anti-TG.",
+            nuance: "Il aide à voir si la dimension auto-immune fait partie de l’histoire."
+          },
+          {
+            name: "Anti-TG",
+            range: "< 20 IU/mL",
+            what: "Un anticorps dirigé contre la thyroglobuline.",
+            high: "Hashimoto, déficit en vitamine D, carence en fer, déficit en zinc.",
+            low: "Pas d’enjeu signalé.",
+            readWith: "Anti-TPO et bilan thyroïdien global.",
+            nuance: "Il complète la lecture auto-immune plutôt qu’il ne la remplace."
+          },
+          {
+            name: "Cortisol",
+            range: "6 à 23 mcg/dL",
+            what: "L’hormone de stress surrénalienne.",
+            high: "Cycles irréguliers, problèmes thyroïdiens, SOPK, syndrome de Cushing, stress élevé selon le document.",
+            low: "Insuffisance surrénalienne, maladie d’Addison, hypothyroïdie.",
+            readWith: "DHEA-S, prolactine, thyroïde.",
+            nuance: "Le document rappelle aussi que certains contextes demandent parfois des tests salivaires plus adaptés à sa variation journalière."
+          },
+          {
+            name: "Vitamine D 25(OH)D",
+            range: "50 à 80 ng/mL",
+            what: "Une vitamine à comportement stéroïdien liée à l’os, à l’immunité et à l’humeur.",
+            high: "Apport élevé dans les notes.",
+            low: "Faible apport, diabète, HTA, CVD, inflammation, ostéoporose selon la ressource.",
+            readWith: "Calcium, phosphore, terrain thyroïdien ou inflammatoire.",
+            nuance: "Le document précise qu’elle peut varier au début des règles."
+          }
+        ]
+      }
+    ];
+
+    const focusMap = {
+      "hematies-fer": ["Ferritine", "Hémoglobine", "Hématocrite", "Homocystéine"],
+      "inflammation": ["Leucocytes / WBC", "hs-CRP", "Neutrophiles"],
+      "foie": ["AST", "ALT", "GGT", "Créatine kinase / CK"],
+      "reins-mineraux": ["Créatinine", "BUN", "eGFR", "Magnésium"],
+      "glycemie-lipides": ["Glucose à jeun", "Insuline à jeun", "HOMA-IR", "Triglycérides"],
+      "hormones-sexuelles": ["Estradiol", "Progestérone", "Testostérone libre", "Prolactine"],
+      "thyroide-stress-vitd": ["TSH", "fT3", "Cortisol", "Vitamine D 25(OH)D"]
+    };
+
+    const analogyMap = {
+      "Ferritine": "Pense-y comme à la réserve de fer dans l’entrepôt, pas au fer directement en circulation.",
+      "Hémoglobine": "C’est le “transporteur d’oxygène” à l’intérieur du globule rouge.",
+      "VGM / MCV": "En pratique, il aide à voir si les globules rouges ont plutôt un profil “petit” ou “grand”.",
+      "Acide méthylmalonique": "C’est un détour utile quand la simple B12 sérique ne raconte pas assez bien l’histoire.",
+      "Homocystéine": "Vois-la comme un carrefour métabolique: si ça s’accumule, c’est souvent qu’une partie du système tourne moins bien.",
+      "hs-CRP": "C’est un peu l’alarme incendie du terrain inflammatoire.",
+      "GGT": "C’est l’un des marqueurs les plus utiles pour vérifier si le signal paraît vraiment hépatique.",
+      "Créatine kinase / CK": "C’est plutôt un traceur de dégâts musculaires qu’un verdict sur le foie.",
+      "Créatinine": "Chez les personnes musclées, c’est un marqueur utile mais pas parfait, car la masse maigre joue déjà sur lui.",
+      "Glucose à jeun": "C’est une photo instantanée du moment, pas le film complet.",
+      "HbA1c": "À l’inverse, c’est plus proche du film des derniers mois que de la photo du jour.",
+      "Insuline à jeun": "Elle aide à voir l’effort que le corps doit fournir pour gérer le glucose.",
+      "HOMA-IR": "C’est un raccourci pratique pour estimer la sensibilité à l’insuline.",
+      "SHBG": "Imagine-la comme un taxi qui transporte une partie des hormones et laisse moins de forme “libre” disponible.",
+      "Testostérone libre": "C’est la part réellement disponible pour agir, pas juste la quantité totale mesurée.",
+      "Estradiol": "Son intérêt dépend énormément du moment du cycle où il a été dosé.",
+      "Progestérone": "C’est souvent l’un des meilleurs repères pour savoir si la lecture du cycle est cohérente avec une ovulation.",
+      "TSH": "C’est le signal de commande envoyé à la thyroïde, pas l’hormone thyroïdienne elle-même.",
+      "fT3": "C’est la forme active, celle que le corps utilise vraiment.",
+      "rT3": "Il est surtout utilisé pour parler d’économie d’énergie dans un contexte de stress.",
+      "Cortisol": "C’est l’un des grands marqueurs de l’axe d’adaptation au stress.",
+      "Vitamine D 25(OH)D": "Elle n’est pas seulement “pour les os”: elle touche aussi l’immunité et l’humeur."
+    };
+
+    const contextualizeSet = new Set([
+      "Fer sérique",
+      "Ferritine",
+      "Folate sérique",
+      "hs-CRP",
+      "AST",
+      "ALT",
+      "Créatine kinase / CK",
+      "Créatinine",
+      "BUN",
+      "Ratio BUN / créatinine",
+      "eGFR",
+      "Glucose à jeun",
+      "Triglycérides",
+      "HDL-C",
+      "Estradiol",
+      "Progestérone",
+      "LH",
+      "FSH",
+      "Prolactine",
+      "Vitamine D 25(OH)D"
+    ]);
+
+    const familyNav = document.getElementById("family-nav");
+    const familyModal = document.getElementById("family-modal");
+    const familyModalContent = document.getElementById("family-modal-content");
+
+    const cleanCopy = (text = "") => {
+      const normalized = text
+        .replace(/Dans les documents fournis,?\s*/gi, "")
+        .replace(/Dans les documents,?\s*/gi, "")
+        .replace(/Dans le document,?\s*/gi, "")
+        .replace(/Dans les notes,?\s*/gi, "")
+        .replace(/Dans la ressource,?\s*/gi, "")
+        .replace(/Dans la logique des notes,?\s*/gi, "")
+        .replace(/Selon le document,?\s*/gi, "")
+        .replace(/Selon les notes,?\s*/gi, "")
+        .replace(/Selon la logique des notes,?\s*/gi, "")
+        .replace(/Selon les seuils du document,?\s*/gi, "")
+        .replace(/Le document rappelle que\s*/gi, "")
+        .replace(/Les documents rappellent que\s*/gi, "")
+        .replace(/Le document précise que\s*/gi, "")
+        .replace(/Les notes précisent que\s*/gi, "")
+        .replace(/Les documents précisent que\s*/gi, "")
+        .replace(/Le document souligne que\s*/gi, "")
+        .replace(/Le document évoque aussi\s*/gi, "")
+        .replace(/Les documents insistent sur le fait que\s*/gi, "")
+        .replace(/Les notes disent explicitement que\s*/gi, "")
+        .replace(/Le document ne met pas l’accent dessus pour ce public/gi, "À relativiser dans le contexte global")
+        .replace(/Le document ne l’utilise pas comme élément central/gi, "Ce n’est pas le repère le plus central")
+        .replace(/Le document ne le met pas au premier plan ici/gi, "Ce n’est pas le repère le plus central ici")
+        .replace(/Le document en fait un axe important d’intervention métabolique/gi, "C’est un axe important de lecture métabolique")
+        .replace(/Le document l’utilise plutôt comme un marqueur à soutenir/gi, "C’est plutôt un marqueur à soutenir")
+        .replace(/Pas de lecture problématique particulière/gi, "Pas de message particulier à lui seul")
+        .replace(/Pas d’axe majeur détaillé/gi, "Pas de message majeur à lui seul")
+        .replace(/Les notes recommandent une lecture\s*/gi, "Une lecture ")
+        .replace(/Les notes l’associent\s*/gi, "On l’associe ")
+        .replace(/Le document le présente comme\s*/gi, "Il est souvent ")
+        .replace(/Le document ne le considère pas comme\s*/gi, "Ce n’est pas ")
+        .replace(/Le document /gi, "")
+        .replace(/Les documents /gi, "")
+        .replace(/Les notes /gi, "")
+        .replace(/pas détaillé dans les notes fournies/gi, "à lire dans le contexte global")
+        .replace(/pas détaillé spécifiquement dans les documents fournis/gi, "à lire dans le contexte global")
+        .replace(/pas détaillé dans les notes/gi, "à lire dans le contexte global")
+        .replace(/dans le document/gi, "")
+        .replace(/dans les notes/gi, "")
+        .replace(/dans les documents/gi, "")
+        .replace(/selon le document/gi, "")
+        .replace(/selon les notes/gi, "")
+        .replace(/selon la ressource/gi, "")
+        .replace(/dans le support/gi, "")
+        .replace(/dans la ressource/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .replace(/\s+([,.;:!?])/g, "$1")
+        .trim();
+
+      if (!normalized) return "";
+      return normalized[0].toUpperCase() + normalized.slice(1);
+    };
+
+    const getFamilyById = (id) => families.find((family) => family.id === id);
+
+    const getPriorityNames = (family) => focusMap[family.id] || [];
+
+    const orderMarkers = (family) => {
+      const priorityNames = getPriorityNames(family);
+      return [...family.markers].sort((a, b) => {
+        const aIndex = priorityNames.indexOf(a.name);
+        const bIndex = priorityNames.indexOf(b.name);
+
+        if (aIndex === -1 && bIndex === -1) return 0;
+        if (aIndex === -1) return 1;
+        if (bIndex === -1) return -1;
+        return aIndex - bIndex;
+      });
+    };
+
+    const markerAnalogy = (marker) => cleanCopy(analogyMap[marker.name] || "");
+
+    const markerSummary = (marker) => markerAnalogy(marker) || cleanCopy(marker.what);
+
+    const needsContext = (marker) => contextualizeSet.has(marker.name);
+
+    const buildVariationText = (marker) => `Peut monter avec ${cleanCopy(marker.high)} Peut baisser avec ${cleanCopy(marker.low)}`;
+
+    const buildContextNote = (marker) => {
+      if (!needsContext(marker)) return "";
+
+      return `
+        <div class="context-note">
+          Ce marqueur est utile, mais il se surinterprète vite si tu oublies le contexte. Ici, il mérite une lecture encore plus prudente: timing du bilan, entraînement récent, cycle, hydratation, unités et autres marqueurs autour.
+        </div>
+      `;
+    };
+
+    const renderMarker = (marker) => `
+      <details class="marker-card">
+        <summary>
+          <div class="marker-top">
+            <div>
+              <h4 class="marker-title">${marker.name}</h4>
+            </div>
+            <span class="marker-toggle">+</span>
+          </div>
+          <p class="marker-copy">${markerSummary(marker)}</p>
+        </summary>
+        <div class="marker-body">
+          <div class="marker-body-top">
+            <span class="range-pill">Repère indicatif: ${cleanCopy(marker.range)}</span>
+            ${needsContext(marker) ? '<span class="context-pill">À contextualiser</span>' : ""}
+          </div>
+          <div class="marker-meta">
+            <div class="meta-box">
+              <h4>En clair</h4>
+              <p>${cleanCopy(marker.what)}${markerAnalogy(marker) ? " " + markerAnalogy(marker) : ""}</p>
+            </div>
+            <div class="meta-box">
+              <h4>Ce qui peut faire varier le chiffre</h4>
+              <p>${buildVariationText(marker)}</p>
+            </div>
+            <div class="meta-box">
+              <h4>Ne le lis pas seul</h4>
+              <p>${cleanCopy(marker.readWith)}</p>
+            </div>
+            <div class="meta-box">
+              <h4>Le vrai message</h4>
+              <p>${cleanCopy(marker.nuance)} Vérifie toujours l’unité affichée par le laboratoire avant de comparer une valeur à une plage.</p>
+            </div>
+          </div>
+          ${buildContextNote(marker)}
+        </div>
+      </details>
+    `;
+
+    const renderFamilyModal = (family) => {
+      const priorityNames = getPriorityNames(family);
+      const orderedMarkers = orderMarkers(family);
+
+      familyModalContent.innerHTML = `
+        <div class="family-head">
+          <div class="family-head-copy">
+            <span class="eyebrow">${family.eyebrow}</span>
+            <div class="accent-line"></div>
+            <h3 id="family-modal-title">${family.label}</h3>
+            <p>${cleanCopy(family.intro)}</p>
+          </div>
+          <div class="family-badges">
+            <div class="family-badge">
+              <strong>${family.markers.length} marqueurs</strong>
+              <span>Tu n’as pas besoin de tout lire d’un coup. Commence par ce qui te parle le plus.</span>
+            </div>
+            <div class="family-badge">
+              <strong>Lecture conseillée</strong>
+              <span>Commence par les repères clés, puis ouvre le reste si tu veux creuser sans te perdre.</span>
+            </div>
+          </div>
+        </div>
+        <div class="family-focus">
+          <p>Si tu veux aller à l’essentiel dans cette famille, commence par ces marqueurs-là.</p>
+          <div class="focus-chips">
+            ${priorityNames.map((name) => `<span class="focus-chip">${name}</span>`).join("")}
+          </div>
+        </div>
+        <div class="family-guardrail">
+          Cette fenêtre t’aide à comprendre le vocabulaire et la logique de lecture. Les repères affichés ici ne sont pas forcément les plages labo de ton bilan. Ils servent surtout à te donner des repères de compréhension et des repères souvent visés comme optimaux. Seul un médecin peut interpréter ton bilan médicalement.
+        </div>
+        <div class="family-marker-grid">
+          ${orderedMarkers.map((marker) => renderMarker(marker)).join("")}
+        </div>
+      `;
+    };
+
+    const openFamilyModal = (familyId, syncHash = true) => {
+      const family = getFamilyById(familyId);
+      if (!family) return;
+
+      renderFamilyModal(family);
+      familyModal.classList.add("is-open");
+      familyModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+
+      if (syncHash) {
+        history.replaceState(null, "", `#${family.id}`);
+      }
+    };
+
+    const closeFamilyModal = (syncHash = true) => {
+      familyModal.classList.remove("is-open");
+      familyModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+
+      if (syncHash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    };
+
+    familyNav.innerHTML = families.map((family) => `
+      <button class="family-card family-trigger" type="button" data-family-id="${family.id}">
+        <div class="family-meta">
+          <span class="family-chip">${family.chip}</span>
+        </div>
+        <h3>${family.eyebrow}</h3>
+        <p>${family.label}</p>
+        <span class="family-hint">Ouvrir la famille</span>
+      </button>
+    `).join("");
+
+    familyNav.querySelectorAll("[data-family-id]").forEach((button) => {
+      button.addEventListener("click", () => openFamilyModal(button.dataset.familyId));
+    });
+
+    familyModal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-close-modal]")) {
+        closeFamilyModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && familyModal.classList.contains("is-open")) {
+        closeFamilyModal();
+      }
+    });
+
+    const initialFamilyId = window.location.hash.replace("#", "");
+    if (getFamilyById(initialFamilyId)) {
+      openFamilyModal(initialFamilyId, false);
+    }
+  </script>
+</body>
+</html>
